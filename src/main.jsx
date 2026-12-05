@@ -1,10 +1,21 @@
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './RestaurantMenu.jsx'
+import ComingSoon from './ComingSoon.jsx'
 import './index.css'
+
+// true = صفحة الاستراحة | false = المنيو
+const MAINTENANCE_MODE = true
+
+const Menu = lazy(() => import('./RestaurantMenu.jsx'))
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    {MAINTENANCE_MODE ? (
+      <ComingSoon />
+    ) : (
+      <Suspense fallback={null}>
+        <Menu />
+      </Suspense>
+    )}
   </React.StrictMode>,
 )
