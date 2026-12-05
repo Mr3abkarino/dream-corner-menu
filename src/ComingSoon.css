@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500&display=swap");
+
+/* كل الأنماط هنا بادئتها dc- حتى لا تتأثر شاشة المنيو إطلاقاً */
+.dc-stage {
+  --gold: #d4af37;
+  --gold-hi: #f6e3a1;
+  --gold-lo: #9a7b1f;
+  --ink: #070605;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ink);
+  color: #f3ece0;
+  font-family: "Tajawal", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  --mx: 50%;
+  --my: 38%;
+}
+
+/* ============ الخلفية ============ */
+.dc-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; animation: dcBgIn 2.4s ease-out both; }
+.dc-bg > * { position: absolute; inset: 0; }
+
+/* مخروط ضوء من الأعلى كأنه سبوت لايت مسرح */
+.dc-cone {
+  background: linear-gradient(180deg, rgba(212,175,55,.20), rgba(212,175,55,.05) 55%, transparent 85%);
+  clip-path: polygon(38% 0, 62% 0, 108% 100%, -8% 100%);
+  filter: blur(26px);
+  transform-origin: 50% 0;
+  animation: dcSway 14s ease-in-out infinite alternate;
+}
+/* أرضية دافئة تحت اللوجو */
+.dc-floor {
+  background:
+    radial-gradient(60% 42% at 50% 36%, rgba(212,175,55,.13), transparent 70%),
+    radial-gradient(90% 40% at 50% 112%, rgba(176,98,34,.20), transparent 70%);
+}
+.dc-pointer { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(212,175,55,.09), transparent 70%); }
+.dc-embers { width: 100%; height: 100%; opacity: .9; }
+
+.dc-grain {
+  inset: -50%;
+  width: 200%; height: 200%;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: dcGrain .9s steps(6) infinite;
+}
+.dc-vignette { background: radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(0,0,0,.72) 100%); }
+
+/* أركان كادر الكاميرا */
+.dc-corner {
+  position: fixed; z-index: 1; width: 22px; height: 22px;
+  border: 0 solid rgba(212,175,55,.45);
+  opacity: 0; animation: dcFade 2s ease 2.2s forwards;
+  pointer-events: none;
+}
+.dc-c1 { top: 16px; right: 16px; border-top-width: 1px; border-right-width: 1px; }
+.dc-c2 { top: 16px; left: 16px; border-top-width: 1px; border-left-width: 1px; }
+.dc-c3 { bottom: 16px; right: 16px; border-bottom-width: 1px; border-right-width: 1px; }
+.dc-c4 { bottom: 16px; left: 16px; border-bottom-width: 1px; border-left-width: 1px; }
+
+/* ============ المحتوى ============ */
+.dc-content {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 640px;
+  padding: clamp(24px, 5vh, 56px) 24px;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+}
+
+/* اللوجو – كما هو بدون أي تعديل، الإضاءة حوله فقط */
+.dc-logo {
+  position: relative;
+  width: clamp(140px, 32vh, 250px);
+  aspect-ratio: 1;
+  margin-bottom: clamp(18px, 3.4vh, 34px);
+}
+.dc-logo img {
+  position: relative; z-index: 2;
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  opacity: 0;
+  animation: dcLogoIn 2.6s var(--ease) .5s forwards;
+}
+.dc-halo {
+  position: absolute; inset: -38%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(246,227,161,.30), rgba(212,175,55,.12) 38%, transparent 68%);
+  opacity: 0;
+  animation: dcHaloIn 2.8s ease .3s forwards, dcBreathe 7s ease-in-out 3.1s infinite;
+}
+.dc-ring {
+  position: absolute; inset: -7%; z-index: 1; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, rgba(246,227,161,.95) 86%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  opacity: 0;
+  animation: dcFade 2s ease 2s forwards, dcSpin 11s linear 2s infinite;
+}
+
+/* ظهور تدريجي ناعم */
+.dc-r {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(18px);
+  animation: dcReveal 1.7s var(--ease) var(--d, 0s) forwards;
+}
+
+.dc-title {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-weight: 700;
+  font-size: clamp(25px, 6.4vw, 40px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.dc-grad {
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, var(--gold-lo) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.dc-heart {
+  display: inline-block;
+  font-size: .8em;
+  animation: dcBeat 2.6s ease-in-out 3.5s infinite;
+}
+
+.dc-lead {
+  margin: clamp(8px, 1.4vh, 14px) 0 0;
+  font-weight: 300;
+  font-size: clamp(15px, 3.8vw, 19px);
+  line-height: 1.9;
+  color: rgba(243,236,224,.86);
+}
+
+.dc-orn { display: flex; align-items: center; gap: 12px; margin: clamp(14px, 2.6vh, 26px) 0; }
+.dc-orn span { width: clamp(40px, 12vw, 72px); height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,.7)); }
+.dc-orn span:last-child { transform: scaleX(-1); }
+.dc-orn b { width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,.7); }
+
+.dc-pause {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: clamp(19px, 4.8vw, 28px);
+  line-height: 1.8;
+  color: #f7f0e2;
+  text-wrap: balance;
+}
+.dc-soon {
+  margin: clamp(8px, 1.4vh, 14px) 0 0;
+  max-width: 30em;
+  font-weight: 300;
+  font-size: clamp(14px, 3.6vw, 17px);
+  line-height: 2;
+  color: rgba(243,236,224,.72);
+  text-wrap: balance;
+}
+
+/* ============ التذييل ============ */
+.dc-foot { margin-top: clamp(18px, 3.4vh, 36px); display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2vh, 18px); }
+
+.dc-brand { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; color: var(--gold); }
+.dc-brand-en { font-family: "Amiri", serif; font-weight: 700; font-size: clamp(15px, 3.8vw, 19px); letter-spacing: .26em; text-transform: uppercase; }
+.dc-brand-ar { font-family: "Amiri", serif; font-weight: 700; font-size: clamp(17px, 4.2vw, 22px); }
+.dc-dash { opacity: .6; }
+
+.dc-tag {
+  position: relative;
+  padding: 11px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(212,175,55,.4);
+  background: linear-gradient(180deg, rgba(212,175,55,.10), rgba(212,175,55,.03));
+  box-shadow: 0 0 28px rgba(212,175,55,.10), inset 0 0 18px rgba(212,175,55,.05);
+}
+.dc-tag span {
+  font-weight: 500;
+  font-size: clamp(14px, 3.7vw, 17px);
+  background: linear-gradient(100deg, #e9d28a 30%, #fff8dc 50%, #e9d28a 70%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: dcShine 5s linear 8.5s infinite;
+}
+
+/* ============ الحركات ============ */
+@keyframes dcBgIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dcFade { to { opacity: 1; } }
+@keyframes dcReveal { to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes dcLogoIn {
+  0% { opacity: 0; filter: blur(18px) brightness(1.8); transform: scale(1.07); }
+  100% { opacity: 1; filter: blur(0) brightness(1) drop-shadow(0 0 22px rgba(212,175,55,.28)); transform: none; }
+}
+@keyframes dcHaloIn { to { opacity: 1; } }
+@keyframes dcBreathe { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.07); opacity: .72; } }
+@keyframes dcSpin { to { transform: rotate(360deg); } }
+@keyframes dcSway { from { transform: rotate(-2.2deg); opacity: .85; } to { transform: rotate(2.2deg); opacity: 1; } }
+@keyframes dcGrain {
+  0% { transform: translate(0,0); } 20% { transform: translate(-6%,4%); } 40% { transform: translate(5%,-7%); }
+  60% { transform: translate(-4%,-3%); } 80% { transform: translate(7%,6%); } 100% { transform: translate(0,0); }
+}
+@keyframes dcBeat { 0%,60%,100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(.98); } 42% { transform: scale(1.14); } }
+@keyframes dcShine { to { background-position: -250% 0; } }
+
+/* شاشات الهاتف الصغيرة جداً */
+@media (max-height: 640px) {
+  .dc-logo { width: 130px; }
+  .dc-corner { display: none; }
+}
+
+/* احترام تفضيل تقليل الحركة: كل شيء يظهر مباشرة */
+@media (prefers-reduced-motion: reduce) {
+  .dc-stage *, .dc-stage *::before, .dc-stage *::after { animation: none !important; }
+  .dc-bg, .dc-logo img, .dc-halo, .dc-ring, .dc-corner, .dc-r { opacity: 1; filter: none; transform: none; }
+  .dc-embers, .dc-grain { display: none; }
+}
